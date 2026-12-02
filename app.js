@@ -1,6 +1,8 @@
 /* ==========================================================
    1. DATA AND STATE (all canned; nothing is saved or sent)
-   ========================================================== */
+========================================================== */
+
+
 const $ = (selector) => document.querySelector(selector);
 
 // Today's schedule: [time, class name, room]
@@ -55,14 +57,17 @@ const fresh = () => ({
     { id: 5, n: "Umbrella", why: "Rain likely after 2 PM", p: false },
   ],
 });
+
 let S = fresh();
 let toastTimer;
 
 /* ==========================================================
    2. SMALL HELPERS
-   ========================================================== */
+========================================================== */
+
 const cur = () => S.h[S.i];                              // current screen name
 const left = () => S.items.filter((i) => !i.p).length;   // items still to pack
+
 // An item's tag (matched by name) and that tag's status ("none" if it has no tag)
 const tagOf = (item) => S.tags.find((t) => t.n.toLowerCase() === item.n.toLowerCase());
 const stOf = (item) => (tagOf(item) ? tagOf(item).st : "none");
@@ -126,6 +131,7 @@ const HOURLY = [
   ["8 AM", "38°F Cloudy"], ["9 AM", "39°F Cloudy"], ["10 AM", "40°F Cloudy"], ["11 AM", "41°F Cloudy"],
   ["12 PM", "42°F Cloudy"], ["1 PM", "43°F Cloudy"], ["2 PM", "43°F Rain 70%"], ["3 PM", "42°F Rain 70%"],
 ];
+
 const wx = () => win("Weather", `
   <div class="sun">38°F</div>
   <p style="text-align:center;font-size:1.6rem;margin-bottom:.8rem">Cloudy now · Worcester, MA</p>
@@ -136,27 +142,44 @@ const wx = () => win("Weather", `
 // Events for a calendar day. Nov 1, 2026 is a Sunday, so weekday = (day - 1) % 7.
 function evs(d) {
   const w = (d - 1) % 7;
-  if (d === 26) return [["", "No classes", "Thanksgiving holiday"]];
-  if (w === 3) return EV;                         // Wednesday: full schedule
-  if (w === 1 || w === 5) return [EV[0], EV[1]];  // Mon / Fri
-  if (w === 2 || w === 4) return [EV[2], EV[3]];  // Tue / Thu
+
+  if (d === 26) {
+    return [["", "No classes", "Thanksgiving holiday"]];
+  }
+  if (w === 3) {
+    return EV;
+  }                         // Wednesday: full schedule
+  if (w === 1 || w === 5) {
+    return [EV[0], EV[1]];  // Mon / Fri
+  }
+  if (w === 2 || w === 4) {
+    return [EV[2], EV[3]];  // Tue / Thu
+  }
+
   return [];                                      // weekend
 }
 
 const cal = () => {
   let cells = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
     .map((x) => `<div class="h">${x}</div>`).join("");
+    
   for (let d = 1; d <= 35; d++) {
-    if (d > 30) { cells += "<div></div>"; continue; } // empty cells after Nov 30
+    if (d > 30) { // empty cells after Nov 30
+      cells += "<div></div>"; 
+      continue; 
+    } 
+
     const n = d === 26 ? 0 : evs(d).length;
     const dots = DOT_COLORS.slice(0, n)
       .map((c) => `<span class="dot" style="background:${c}"></span>`).join("");
+
     cells += `
       <button class="${d === 25 ? "td" : ""}" data-a="day" data-i="${d}"
               aria-label="November ${d}, ${n} event${n === 1 ? "" : "s"}">
         ${d}<br>${dots}
       </button>`;
   }
+
   return win("Calendar · November 2026", `
     <div class="cal">${cells}</div>
     <p style="font-size:1.1rem;margin-top:.6rem">Tap a day to see its events.</p>`);
@@ -165,6 +188,7 @@ const cal = () => {
 const day = () => {
   const d = S.day;
   const list = evs(d);
+
   return win(`${WEEKDAYS[(d - 1) % 7]}, Nov ${d}${d === 25 ? " (today)" : ""}`, `
     <div style="display:flex;justify-content:space-between;margin-bottom:.8rem">
       <button class="pill" data-a="dd" data-i="-1" ${d <= 1 ? "disabled" : ""}>◀ Previous day</button>
@@ -196,6 +220,7 @@ const tags = () => win("Current Tags", `
     Removing an item from the Item List does not remove its tag; use Remove? here to remove a tag.
   </p>`);
 
+
 // Add-tag screen has three states: form (idle), searching (wait), error (fail)
 const add = () => {
   const a = S.add;
@@ -204,7 +229,8 @@ const add = () => {
     body = `
       <p class="step" style="text-align:center">Looking for your tag near the board…</p>
       <div class="spin" role="status" aria-label="Searching"></div>`;
-  } else if (a.p === "fail") {
+  } 
+  else if (a.p === "fail") {
     body = `
       <p class="step"><b>Tag not found.</b> Make sure the tag is switched on (press its button once)
         and within 4 inches of the board.</p>
@@ -212,7 +238,8 @@ const add = () => {
         <button class="oval yes" data-a="sub">Try again</button>
         <button class="oval no" data-a="close">Cancel</button>
       </div>`;
-  } else {
+  } 
+  else {
     body = `
       <p class="step">1. Turn on the tag and put it near the board.</p>
       <p class="step">2. Insert name of tag</p>
@@ -220,6 +247,7 @@ const add = () => {
       ${a.e ? `<div class="err" role="alert">${a.e}</div>` : ""}
       <div style="text-align:center"><button class="oval yes" data-a="sub">Submit</button></div>`;
   }
+
   return win("Add new Tag", body);
 };
 
@@ -290,7 +318,8 @@ function panel() {
       <p style="font-size:1.05rem;margin-bottom:.8rem">Calendar last synced 7:42 AM. Tags last checked 7:41 AM.</p>
       <button class="pill" data-a="skip" data-i="${sel.id}">Not needed today</button>
       <button class="pill" data-a="bk">Back</button>`;
-  } else {
+  } 
+  else {
     // List view: checkbox, name + reason + status, Remove? button
     inner = `
       <h2>Item List</h2>
@@ -304,6 +333,7 @@ function panel() {
           <button class="rem" data-a="rm" data-i="${i.id}">Remove?</button>
         </div>`).join("")}`;
   }
+  
   return `
     <aside>
       <button class="tab" data-a="pn" aria-label="Close Item List">ITEM LIST</button>
@@ -324,6 +354,7 @@ function doorDlg() {
         <button class="oval yes" data-a="dc">Close</button>
       </div></div>`;
   }
+
   return `
     <div class="ov"><div class="door" role="alertdialog">
       <h2>! Wait, you are missing ${missing.length} item${missing.length > 1 ? "s" : ""}</h2>
@@ -389,18 +420,29 @@ function submitTag() {
   if (a.p === "idle") {                       // first Submit: check the name
     const name = $("#nm").value.trim();
     a.n = name;
-    if (!name) a.e = "Enter a name for the tag to continue.";
-    else if ([...S.items, ...S.tags].some((x) => x.n.toLowerCase() === name.toLowerCase()))
+
+    if (!name) {
+      a.e = "Enter a name for the tag to continue.";
+    } 
+    else if ([...S.items, ...S.tags].some((x) => x.n.toLowerCase() === name.toLowerCase())) {
       a.e = `You already have an item called "${name}". Choose a different name.`;
-    else a.e = "";
+    } 
+    else {
+      a.e = "";
+    }
   }
-  if (a.e) return;
+
+  if (a.e) {
+    return;
+  }
+
   a.p = "wait";                               // pretend to search for the tag
   S.pt = setTimeout(() => {
     S.tries++;
     if (S.tries === 1) {
       S.add.p = "fail";                       // first attempt always fails
-    } else {
+    } 
+    else {
       S.tags.push({ id: Date.now(), n: S.add.n, st: "ok" });
       S.items.push({ id: Date.now() + 1, n: S.add.n, why: "Every day", p: false });
       toast(`${S.add.n} tag connected`);
@@ -467,7 +509,10 @@ const actions = {
 
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-a]");
-  if (!b) return;
+  if (!b) {
+    return;
+  }
+  
   const id = Number(b.dataset.i);
   const item = S.items.find((x) => x.id === id);
   actions[b.dataset.a]({ b, id, item });
@@ -482,11 +527,26 @@ document.addEventListener("keydown", (e) => {
     document.querySelector("[data-a=sub]").click();
     return;
   }
-  if (e.target.tagName === "INPUT") return;          // ignore keys while typing
+  if (e.target.tagName === "INPUT") {             // ignore keys while typing
+    return;
+  }
+
   const key = e.key.toLowerCase();
-  if (key === "n") { S.chg = true; S.h = ["home"]; S.i = 0; S.panel = true; }
-  else if (key === "d") { S.door = true; }
-  else if (key === "r") { clearTimeout(S.pt); S = fresh(); }
+  if (key === "n") { 
+    S.chg = true; 
+    S.h = ["home"]; 
+    S.i = 0; 
+    S.panel = true;
+  }
+
+  else if (key === "d") { 
+    S.door = true; 
+  }
+  else if (key === "r") { 
+    clearTimeout(S.pt); 
+    S = fresh(); 
+  }
+  
   else return;
   render();
 });
