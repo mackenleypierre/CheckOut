@@ -1,0 +1,620 @@
+/* CheckOut prototype styles: light, cool surfaces and navy text (first design) with the low-fi's cyan windows, yellow pills and red/green buttons */
+:root {
+  --bg: #f2f5f8;
+  --ink: #12263a;
+  --mut: #4a5b6c;
+  --line: #c9d3dd;
+  --cy: #0dc1e0;
+  --cy-soft: #e3f8fc;
+  --ye: #ffe135;
+  --red: #c62828;
+  --green: #0f7b45;
+  --ok: #0f6b3f;
+  --bad: #b3261e;
+  --warn: #8a5300;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  font-size: min(1.25vw, 2.222vh);
+}
+body {
+  background: #0d1620;
+  font-family: "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 0.25rem solid #5b21b6;
+  outline-offset: 0.15rem;
+}
+
+/* ---- Board layout: 16:9 stage = header + main + bottom bar ---- */
+#st {
+  width: 80rem;
+  height: 45rem;
+  background: var(--bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+header {
+  height: 4.8rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2rem;
+  background: #fff;
+  border-bottom: 0.15rem solid var(--line);
+}
+.time {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.05rem;
+}
+.date {
+  font-size: 1.5rem;
+  color: var(--mut);
+}
+.brand {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.logo {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--cy);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+.sync {
+  font-size: 1.1rem;
+  color: var(--mut);
+}
+main {
+  flex: 1;
+  padding: 1rem 2rem;
+  overflow: auto;
+  position: relative;
+}
+main.op {
+  padding-right: 36rem;
+}
+
+/* ---- Windows (low-fi style: cyan title bar with yellow Back and close pills) ---- */
+.win {
+  background: #fff;
+  border: 0.15rem solid var(--line);
+  border-radius: 1rem;
+  width: 62rem;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tb {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--cy);
+  border-bottom: 0.15rem solid var(--ink);
+}
+.tb h2 {
+  flex: 1;
+  text-align: center;
+  font-size: 1.9rem;
+}
+.bd {
+  padding: 1.2rem 1.6rem;
+  flex: 1;
+}
+.pill {
+  background: var(--ye);
+  border: 0.15rem solid var(--ink);
+  border-radius: 2rem;
+  padding: 0.4rem 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.pill:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.wbtn {
+  display: block;
+  width: 30rem;
+  margin: 0.9rem auto;
+  background: var(--cy-soft);
+  border: 0.15rem solid var(--cy);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+.oval {
+  border-radius: 3rem;
+  padding: 0.8rem 3rem;
+  margin: 1.5rem 1rem 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+  border: 0.15rem solid var(--ink);
+}
+.yes {
+  background: var(--green);
+}
+.no {
+  background: var(--red);
+}
+.ov2 {
+  background: #e6ebf0;
+  border: 0.15rem solid var(--line);
+  border-radius: 1rem;
+  width: 50rem;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  text-align: center;
+  font-size: 1.9rem;
+}
+
+/* ---- Home: weather strip, schedule cards, banner ---- */
+.wx {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 0.7rem;
+  padding: 0.5rem 1.4rem;
+  background: var(--cy-soft);
+  border: 0.15rem solid var(--cy);
+  border-radius: 1rem;
+  font-size: 1.5rem;
+}
+.wx b {
+  font-size: 3rem;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 1.4rem;
+  background: #fff;
+  border: 0.15rem solid var(--line);
+  border-radius: 1rem;
+}
+.card .t {
+  width: 6.5rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+.card .n {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.card .r {
+  font-size: 1.15rem;
+  color: var(--mut);
+}
+.chg {
+  background: #fff4d6;
+  border-color: #e0a800;
+}
+.ban {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  padding: 0.4rem 1.2rem;
+  background: #fff4d6;
+  border: 0.2rem solid #e0a800;
+  border-radius: 1rem;
+  font-size: 1.35rem;
+}
+.ban b {
+  flex: 1;
+}
+
+/* ---- Status chips: icon + text, never color alone ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.7rem;
+  background: #fff;
+  border: 0.15rem solid currentColor;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ok {
+  color: var(--ok);
+}
+.miss {
+  color: var(--bad);
+}
+.low {
+  color: var(--warn);
+}
+.none {
+  color: var(--mut);
+}
+
+/* ---- Item List side panel and its pull tab ---- */
+.pull {
+  position: absolute;
+  right: 0;
+  top: 9rem;
+  z-index: 4;
+  width: 3.2rem;
+  height: 12rem;
+  background: var(--ink);
+  color: #fff;
+  writing-mode: vertical-rl;
+  border-radius: 0.6rem 0 0 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+aside {
+  position: absolute;
+  right: 0;
+  top: 4.8rem;
+  bottom: 6rem;
+  z-index: 5;
+  width: 34rem;
+  display: flex;
+  background: #fff;
+  border-left: 0.15rem solid var(--ink);
+  box-shadow: -0.5rem 0 1.5rem rgba(18, 38, 58, 0.2);
+}
+aside .tab {
+  width: 3.2rem;
+  background: var(--cy);
+  border-right: 0.15rem solid var(--ink);
+  writing-mode: vertical-rl;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.3rem;
+}
+aside .in {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  overflow: auto;
+}
+aside h2 {
+  text-align: center;
+  font-size: 2.2rem;
+}
+.sub {
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.15rem solid var(--line);
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--mut);
+}
+.it {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0;
+  border-bottom: 0.1rem solid var(--line);
+}
+.it .nm {
+  flex: 1;
+  text-align: left;
+}
+.it .nm b {
+  display: block;
+  font-size: 1.4rem;
+}
+.it .nm span {
+  font-size: 1rem;
+  color: var(--mut);
+}
+.it.done .nm b {
+  text-decoration: line-through;
+  color: var(--mut);
+}
+.ck {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: #fff;
+  border: 0.2rem solid var(--ink);
+  border-radius: 0.4rem;
+  font-size: 1.5rem;
+}
+.rem {
+  padding: 0.4rem 0.9rem;
+  background: var(--red);
+  color: #fff;
+  border: 0.15rem solid var(--ink);
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---- Bottom bar: five cyan tiles, centered ---- */
+nav {
+  height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2rem;
+  background: var(--ink);
+  z-index: 6;
+}
+nav .ic {
+  display: flex;
+  gap: 1.4rem;
+}
+nav .ic button {
+  width: 7rem;
+  height: 4.6rem;
+  background: var(--cy);
+  border-radius: 0.8rem;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+nav .ic button small {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+nav .ic button.on {
+  background: #fff;
+  box-shadow: 0 0 0 0.25rem var(--ye);
+}
+
+/* ---- Tag table, add-tag form ---- */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.5rem;
+}
+.tbl th {
+  padding: 0.4rem;
+  border-bottom: 0.15rem solid var(--ink);
+  text-align: left;
+}
+.tbl td {
+  padding: 0.5rem 0.4rem;
+  border-bottom: 0.1rem solid var(--line);
+}
+.step {
+  margin: 0.8rem 0;
+  font-size: 1.6rem;
+}
+input[type="text"] {
+  width: 100%;
+  margin: 0.3rem 0;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-size: 1.6rem;
+  border: 0.15rem solid var(--ink);
+  border-radius: 3rem;
+}
+.err {
+  margin: 0.3rem 0;
+  padding: 0.3rem 0.8rem;
+  background: #fdecea;
+  color: var(--bad);
+  border-radius: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.spin {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 1rem auto;
+  border: 0.5rem solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: s 1s linear infinite;
+}
+@keyframes s {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Weather and calendar screens ---- */
+.sun {
+  width: 11rem;
+  height: 11rem;
+  margin: 0.5rem auto;
+  display: grid;
+  place-items: center;
+  background: var(--ye);
+  border: 0.2rem solid var(--ink);
+  border-radius: 50%;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+.strip {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  background: var(--cy-soft);
+  border-radius: 0.8rem;
+  overflow: auto;
+}
+.strip div {
+  min-width: 8rem;
+  padding: 0.5rem 0.8rem;
+  background: #fff;
+  border: 0.15rem solid var(--line);
+  border-radius: 0.6rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+}
+.cal div,
+.cal button {
+  min-height: 4.3rem;
+  padding: 0.2rem 0.4rem;
+  background: #fff;
+  border: 0.1rem solid var(--line);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: left;
+  vertical-align: top;
+}
+.cal button:hover {
+  background: var(--cy-soft);
+}
+.cal .h {
+  min-height: 0;
+  background: none;
+  border: 0;
+  text-align: center;
+}
+.cal .td {
+  background: var(--ye);
+}
+.dot {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+}
+
+/* ---- Settings and add-service ---- */
+.set {
+  display: flex;
+  flex: 1; /* grey sidebar now stretches the full height of the window */
+  min-height: 0;
+}
+.set .sb {
+  width: 20rem;
+  overflow-y: auto;
+  background: #dce4eb;
+  border-right: 0.15rem solid var(--line);
+}
+.set .sb button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-bottom: 0.1rem solid var(--line);
+  text-align: left;
+  font-size: 1.4rem;
+}
+.set .sb .on {
+  background: #fff;
+  font-weight: 700;
+}
+.set .gd {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  align-content: start;
+  padding: 1.2rem;
+  background: var(--bg);
+}
+.set .gd button {
+  padding: 1.1rem;
+  background: var(--ye);
+  border: 0.15rem solid var(--ink);
+  border-radius: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.set .gd .add {
+  background: #fff;
+}
+.qr {
+  width: 11rem;
+  height: 11rem;
+  margin: 0.8rem auto;
+  border: 0.8rem solid #fff;
+  outline: 0.15rem solid var(--ink);
+  background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0/1.6rem 1.6rem;
+}
+
+/* ---- Overlays: door-check alert and toast ---- */
+.ov {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 38, 58, 0.75);
+}
+.door {
+  width: 64rem;
+  padding: 2.2rem;
+  background: #fff;
+  border: 0.5rem solid var(--red);
+  border-radius: 1.4rem;
+  text-align: center;
+}
+.door.good {
+  border-color: var(--green);
+}
+.door h2 {
+  font-size: 3rem;
+}
+.door .big {
+  margin: 1rem 0;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+.door p {
+  font-size: 1.4rem;
+}
+.door .oval {
+  padding: 0.6rem 1.5rem;
+  font-size: 1.4rem;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 7rem;
+  z-index: 12;
+  transform: translateX(-50%);
+  padding: 0.8rem 1.4rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0.8rem;
+  font-size: 1.3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+/* Remove? button inside the Current Tags table */
+.tbl .rem {
+  padding: 0.5rem 1.2rem;
+  font-size: 1.2rem;
+}
